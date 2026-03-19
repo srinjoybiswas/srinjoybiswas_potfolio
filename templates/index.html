@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<header class="w3-container w3-padding-64 w3-center w3-animate-opacity">
+    <div class="w3-row-padding">
+        <div class="w3-col l8 m12 w3-left-align">
+            <h1 class="w3-jumbo"><b>Srinjoy <span class="accent-text">Biswas</span></b></h1>
+            <p class="w3-xlarge w3-opacity" style="letter-spacing: 2px;">BCA STUDENT | FULL-STACK DEVELOPER | TECH ENTHUSIAST</p>
+            <p class="w3-large">Building scalable digital solutions with Python, Flask, and modern frontend technologies. Welcome to my professional journey.</p>
+            <div class="w3-padding-32">
+                <a href="/projects" class="w3-button w3-blue w3-round-large w3-padding-large w3-margin-right">View My Work</a>
+                <a href="/login" class="w3-button w3-border w3-border-blue w3-round-large w3-padding-large w3-hover-blue">Join to See More</a>
+            </div>
+        </div>
+        <div class="w3-col l4 m12 w3-hide-small">
+            <div class="w3-card-4 w3-round-xlarge" style="background: #1f2937; height: 350px; display: flex; align-items: center; justify-content: center; border: 2px solid #00d4ff;">
+                <i class="fa fa-user-astronaut w3-jumbo accent-text"></i>
+            </div>
+        </div>
+    </div>
+</header>
+
+<hr class="w3-opacity">
+
+<div class="w3-row-padding w3-center w3-padding-64">
+    <div class="w3-quarter">
+        <h2 class="w3-xxlarge accent-text">2+</h2>
+        <p>Years Experience</p>
+    </div>
+    <div class="w3-quarter">
+        <h2 class="w3-xxlarge accent-text">{{ projects|length }}+</h2>
+        <p>Projects Completed</p>
+    </div>
+    <div class="w3-quarter">
+        <h2 class="w3-xxlarge accent-text">{{ certs|length }}+</h2>
+        <p>Certifications</p>
+    </div>
+    <div class="w3-quarter">
+        <h2 class="w3-xxlarge accent-text">100%</h2>
+        <p>Dedication</p>
+    </div>
+</div>
+
+<hr class="w3-opacity">
+
+<div class="w3-padding-32">
+    <h2 class="w3-border-bottom w3-border-dark-grey w3-padding-16"><i class="fa fa-code accent-text"></i> Featured Projects</h2>
+    <div class="w3-row-padding">
+        {% for project in projects[:5] %}
+        <div class="w3-col l4 m6 w3-margin-bottom">
+            <div class="w3-card-4 w3-round-large glass-nav w3-padding">
+                <h3 class="w3-text-white">{{ project.name }}</h3>
+                <p class="w3-small w3-opacity">{{ project.stack }}</p>
+                <a href="{{ project.github }}" class="w3-text-blue"><i class="fab fa-github"></i> Source Code</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    {% if not session.get('user') %}
+    <div class="w3-center w3-padding-24">
+        <p class="w3-opacity">Sign up to view all {{ projects|length }} projects.</p>
+        <a href="/login" class="w3-button w3-blue w3-round-large">Unlock Full Content</a>
+    </div>
+    {% endif %}
+</div>
+
+<div class="w3-padding-32">
+    <h2 class="w3-border-bottom w3-border-dark-grey w3-padding-16"><i class="fa fa-briefcase accent-text"></i> Recent Internships</h2>
+    <div class="w3-row-padding">
+        {% for intern in internships[:5] %}
+        <div class="w3-col l4 m6 w3-margin-bottom">
+            <div class="w3-card-4 w3-round-large glass-nav w3-padding">
+                <h4 class="w3-text-white">{{ intern.company }}</h4>
+                <p class="w3-small">{{ intern.role }} ({{ intern.year }})</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="w3-padding-32">
+    <h2 class="w3-border-bottom w3-border-dark-grey w3-padding-16"><i class="fa fa-certificate accent-text"></i> Key Certifications</h2>
+    <div class="w3-row-padding">
+        {% for cert in certs[:5] %}
+        <div class="w3-col l4 m6 w3-margin-bottom">
+            <div class="w3-card-4 w3-round-large glass-nav w3-padding">
+                <h4 class="w3-text-white">{{ cert.domain }}</h4>
+                <p class="w3-small w3-opacity">{{ cert.platform }} - {{ cert.year }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

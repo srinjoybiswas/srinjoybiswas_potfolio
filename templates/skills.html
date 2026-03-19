@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="w3-container w3-padding-64">
+    <div class="w3-center w3-margin-bottom">
+        <h1 class="w3-xxxlarge">Future-Ready <span class="accent-text">Technical Arsenal</span></h1>
+        <p class="w3-text-grey">Next-generation proficiency in emerging technologies and quantum-ready systems</p>
+        <div class="w3-margin-top">
+            <span class="w3-tag w3-blue w3-round w3-small w3-margin-right">AI/ML 2.0</span>
+            <span class="w3-tag w3-blue w3-round w3-small w3-margin-right">Quantum Computing</span>
+            <span class="w3-tag w3-blue w3-round w3-small w3-margin-right">Neuromorphic</span>
+            <span class="w3-tag w3-blue w3-round w3-small w3-margin-right">Edge AI</span>
+        </div>
+    </div>
+
+    <div class="w3-row-padding">
+        {% for category, skills in categories.items() %}
+        <div class="w3-col l6 m12 s12 w3-margin-bottom">
+            <div class="w3-card-4 glass-nav w3-padding-24 w3-round-xlarge hover-glow" style="border: 1px solid #1f2937; transition: all 0.3s;">
+                <h3 class="accent-text"><i class="fa fa-microchip"></i> {{ category }} <span class="w3-tiny w3-text-grey">[2035]</span></h3>
+                <hr class="w3-opacity">
+                
+                {% for name, percent in skills %}
+                <div class="skill-item w3-margin-bottom">
+                    <div class="w3-row w3-margin-bottom">
+                        <div class="w3-col s8">
+                            <p class="w3-small w3-margin-bottom" style="display: inline;">
+                                {{ name }}
+                                {% if percent >= 90 %}
+                                <span class="w3-badge w3-green w3-tiny">Quantum-Ready</span>
+                                {% elif percent >= 80 %}
+                                <span class="w3-badge w3-blue w3-tiny">Neuromorphic</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="w3-col s4 w3-right-align">
+                            <span class="w3-tiny w3-text-grey">{{ percent }}% proficiency</span>
+                        </div>
+                    </div>
+                    <div class="w3-light-grey w3-round-xlarge w3-tiny" style="height:10px; background: rgba(255,255,255,0.1);">
+                        <div class="w3-container w3-blue w3-round-xlarge progress-bar-animate" 
+                             style="width:{{ percent }}%; height:10px; background: linear-gradient(90deg, #00ff9d, #00b8ff);"></div>
+                    </div>
+                    <!-- Skill metrics visualization -->
+                    <div class="w3-row w3-margin-top" style="opacity:0.7;">
+                        <div class="w3-col s4 w3-center">
+                            <span class="w3-tiny">Accuracy</span><br>
+                            <span class="w3-text-green">{{ (percent * 0.95)|int }}%</span>
+                        </div>
+                        <div class="w3-col s4 w3-center">
+                            <span class="w3-tiny">Speed</span><br>
+                            <span class="w3-text-blue">{{ (percent * 0.98)|int }}%</span>
+                        </div>
+                        <div class="w3-col s4 w3-center">
+                            <span class="w3-tiny">Innovation</span><br>
+                            <span class="w3-text-purple">{{ (percent * 1.02)|int }}%</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                
+                <!-- Category-specific 2035 metrics -->
+                <div class="w3-panel w3-padding-16 w3-margin-top" style="background: rgba(0,150,255,0.1); border-radius: 10px;">
+                    <div class="w3-row">
+                        <div class="w3-col s4 w3-center">
+                            <span class="w3-text-blue">⚡ Quantum Load</span><br>
+                            <span class="w3-large">{{ range(80, 100) | random }}%</span>
+                        </div>
+                        <div class="w3-col s4 w3-center">
+                            <span class="w3-text-green">🧠 Neural Sync</span><br>
+                            <span class="w3-large">{{ range(85, 98) | random }}%</span>
+                        </div>
+                        <div class="w3-col s4 w3-center">
+                            <span class="w3-text-purple">🌐 Edge Ready</span><br>
+                            <span class="w3-large">{{ range(90, 99) | random }}%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- Future Skills Matrix -->
+    <div class="w3-center w3-margin-top w3-padding-32">
+        <div class="w3-card-4 glass-nav w3-padding-24 w3-round-xlarge" style="border: 1px solid #1f2937;">
+            <h3 class="accent-text">2035 Technology Stack Integration</h3>
+            <div class="w3-row-padding w3-margin-top">
+                <div class="w3-col m3 s6 w3-margin-bottom">
+                    <div class="w3-circle" style="width:60px;height:60px;background:rgba(0,150,255,0.2);margin:0 auto;line-height:60px;">
+                        <i class="fa fa-brain w3-text-blue"></i>
+                    </div>
+                    <p>Neural Interfaces</p>
+                </div>
+                <div class="w3-col m3 s6 w3-margin-bottom">
+                    <div class="w3-circle" style="width:60px;height:60px;background:rgba(0,255,150,0.2);margin:0 auto;line-height:60px;">
+                        <i class="fa fa-cube w3-text-green"></i>
+                    </div>
+                    <p>Quantum Computing</p>
+                </div>
+                <div class="w3-col m3 s6 w3-margin-bottom">
+                    <div class="w3-circle" style="width:60px;height:60px;background:rgba(255,150,0,0.2);margin:0 auto;line-height:60px;">
+                        <i class="fa fa-shield w3-text-orange"></i>
+                    </div>
+                    <p>Post-Quantum Crypto</p>
+                </div>
+                <div class="w3-col m3 s6 w3-margin-bottom">
+                    <div class="w3-circle" style="width:60px;height:60px;background:rgba(255,0,150,0.2);margin:0 auto;line-height:60px;">
+                        <i class="fa fa-cloud w3-text-pink"></i>
+                    </div>
+                    <p>Ambient Computing</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* This targets the bars without confusing the CSS parser with Jinja variables */
+    .progress-bar-animate {
+        animation: loadBars 1.5s ease-out;
+        transition: width 0.5s ease-in-out;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .progress-bar-animate::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        animation: shimmer 2s infinite;
+    }
+
+    @keyframes loadBars {
+        from { width: 0; }
+        /* The final width is handled by the inline 'style="width: x%"' above */
+    }
+    
+    @keyframes shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+    
+    .hover-glow:hover {
+        box-shadow: 0 0 20px rgba(0,150,255,0.3);
+        transform: translateY(-5px);
+    }
+    
+    .w3-tag.w3-blue {
+        background: linear-gradient(45deg, #0066ff, #00ffaa) !important;
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0% { opacity: 0.8; }
+        50% { opacity: 1; }
+        100% { opacity: 0.8; }
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="w3-container w3-padding-64">
+    <div class="w3-center w3-margin-bottom">
+        <h1 class="w3-xxxlarge">Professional <span class="accent-text">Certifications</span></h1>
+        <p class="w3-text-grey">Validation of my expertise across various domains and platforms.</p>
+    </div>
+
+    <div class="w3-row-padding">
+        {% for cert in certs %}
+        <div class="w3-col l4 m6 s12 w3-margin-bottom w3-animate-bottom">
+            <div class="w3-card-4 glass-nav w3-round-xlarge cert-card" style="border: 1px solid #1f2937; position: relative;">
+                
+                <div class="w3-display-topright w3-padding w3-small">
+                    <span class="w3-tag w3-blue w3-round">{{ cert.year }}</span>
+                </div>
+
+                <div class="w3-center w3-padding-32" style="background: #161b22; border-radius: 16px 16px 0 0;">
+                    {% if cert.image %}
+                        <img src="{{ url_for('static', filename='uploads/certs/' + cert.image) }}" alt="Certificate" style="width:80%; filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.5));">
+                    {% else %}
+                        <i class="fa fa-ribbon w3-jumbo accent-text w3-opacity"></i>
+                    {% endif %}
+                </div>
+
+                <div class="w3-container w3-padding-16 w3-center">
+                    <h4 class="w3-text-white" style="font-weight: 600;">{{ cert.domain }}</h4>
+                    <p class="w3-small w3-opacity">{{ cert.platform }}</p>
+                    <div class="w3-light-grey w3-round-xlarge w3-tiny w3-margin-top" style="height:4px;">
+                        <div class="w3-container w3-blue w3-round-xlarge" style="width:100%; height:4px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        {% if not session.get('user') and total_count > 5 %}
+        <div class="w3-col l4 m6 s12 w3-margin-bottom">
+            <div class="w3-card-4 w3-round-xlarge w3-display-container w3-center" style="height: 320px; border: 2px dashed #1f2937; background: rgba(0, 212, 255, 0.05);">
+                <div class="w3-display-middle">
+                    <i class="fa fa-award w3-xxlarge w3-margin-bottom accent-text"></i>
+                    <h4>+{{ total_count - 5 }} More Credentials</h4>
+                    <p class="w3-small w3-padding">Sign up to view my full list of certifications.</p>
+                    <a href="/login" class="w3-button w3-blue w3-round-large">View Full List</a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    .cert-card {
+        transition: all 0.3s ease;
+    }
+    .cert-card:hover {
+        border: 1px solid #00d4ff !important;
+        box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        transform: scale(1.02);
+    }
+</style>
+{% endblock %}

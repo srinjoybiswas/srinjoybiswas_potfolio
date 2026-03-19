@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="w3-container w3-padding-64">
+    <div class="w3-row w3-margin-bottom">
+        <div class="w3-col m8">
+            <h1 class="w3-xxlarge">Admin <span class="accent-text">Dashboard</span></h1>
+            <p class="w3-text-grey">Manage your professional content and JSON database.</p>
+        </div>
+        <div class="w3-col m4 w3-right-align">
+            <a href="/logout" class="w3-button w3-red w3-round-large"><i class="fa fa-sign-out"></i> Logout</a>
+        </div>
+    </div>
+
+    <div class="w3-row-padding w3-margin-bottom">
+        <div class="w3-third">
+            <div class="w3-card glass-nav w3-padding-16 w3-center w3-round-large border-accent">
+                <h3 class="accent-text">{{ projects|length }}</h3>
+                <p class="w3-small">Projects</p>
+            </div>
+        </div>
+        <div class="w3-third">
+            <div class="w3-card glass-nav w3-padding-16 w3-center w3-round-large border-accent">
+                <h3 class="accent-text">{{ internships|length }}</h3>
+                <p class="w3-small">Internships</p>
+            </div>
+        </div>
+        <div class="w3-third">
+            <div class="w3-card glass-nav w3-padding-16 w3-center w3-round-large border-accent">
+                <h3 class="accent-text">{{ certs|length }}</h3>
+                <p class="w3-small">Certifications</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="w3-bar glass-nav w3-round-large w3-margin-top" style="border: 1px solid #1f2937;">
+        <button class="w3-bar-item w3-button tablink w3-blue" onclick="openPanel(event, 'AddProject')">Add Project</button>
+        <button class="w3-bar-item w3-button tablink" onclick="openPanel(event, 'AddIntern')">Add Internship</button>
+        <button class="w3-bar-item w3-button tablink" onclick="openPanel(event, 'AddCert')">Add Certificate</button>
+    </div>
+
+    <div id="AddProject" class="w3-container panel glass-nav w3-padding-32 w3-animate-opacity" style="border: 1px solid #1f2937; border-top:none;">
+        <h3><i class="fa fa-plus-circle accent-text"></i> New Project</h3>
+        <form action="/admin/add_project" method="POST" enctype="multipart/form-data">
+            <div class="w3-row-padding">
+                <div class="w3-half w3-margin-bottom">
+                    <label>Project Name*</label>
+                    <input class="w3-input admin-input w3-round" type="text" name="name" required>
+                </div>
+                <div class="w3-half w3-margin-bottom">
+                    <label>Tech Stack* (Comma separated)</label>
+                    <input class="w3-input admin-input w3-round" type="text" name="stack" placeholder="Python, Flask, CSS" required>
+                </div>
+            </div>
+            <div class="w3-row-padding">
+                <div class="w3-half w3-margin-bottom">
+                    <label>GitHub Link*</label>
+                    <input class="w3-input admin-input w3-round" type="url" name="github" required>
+                </div>
+                <div class="w3-half w3-margin-bottom">
+                    <label>Deployed Link (Optional)</label>
+                    <input class="w3-input admin-input w3-round" type="url" name="deployed">
+                </div>
+            </div>
+            <div class="w3-padding">
+                <label>Project Image Upload*</label>
+                <input class="w3-input" type="file" name="image" accept="image/*" required>
+            </div>
+            <button class="w3-button w3-blue w3-round-large w3-margin-top w3-margin-left">Upload Project</button>
+        </form>
+    </div>
+
+    <div id="AddIntern" class="w3-container panel glass-nav w3-padding-32 w3-animate-opacity" style="display:none; border: 1px solid #1f2937; border-top:none;">
+        <h3><i class="fa fa-briefcase accent-text"></i> New Internship</h3>
+        <form action="/admin/add_intern" method="POST" enctype="multipart/form-data">
+            <div class="w3-row-padding">
+                <div class="w3-half w3-margin-bottom">
+                    <label>Company Name*</label>
+                    <input class="w3-input admin-input w3-round" type="text" name="company" required>
+                </div>
+                <div class="w3-half w3-margin-bottom">
+                    <label>Year*</label>
+                    <input class="w3-input admin-input w3-round" type="text" name="year" placeholder="2025" required>
+                </div>
+            </div>
+            <div class="w3-padding w3-margin-bottom">
+                <label>Domain/Role*</label>
+                <input class="w3-input admin-input w3-round" type="text" name="role" placeholder="Web Development Intern" required>
+            </div>
+            <div class="w3-padding">
+                <label>Offer Letter/Logo Upload*</label>
+                <input class="w3-input" type="file" name="image" required>
+            </div>
+            <button class="w3-button w3-blue w3-round-large w3-margin-top w3-margin-left">Add Experience</button>
+        </form>
+    </div>
+
+    <div id="AddCert" class="w3-container panel glass-nav w3-padding-32 w3-animate-opacity" style="display:none; border: 1px solid #1f2937; border-top:none;">
+        <h3><i class="fa fa-award accent-text"></i> New Certification</h3>
+        <form action="/admin/add_cert" method="POST" enctype="multipart/form-data">
+            <input class="w3-input admin-input w3-margin-bottom" type="text" name="domain" placeholder="Domain (e.g. Data Science)" required>
+            <input class="w3-input admin-input w3-margin-bottom" type="text" name="platform" placeholder="Platform (e.g. Coursera)" required>
+            <input class="w3-input admin-input w3-margin-bottom" type="text" name="year" placeholder="Year" required>
+            <input class="w3-input w3-margin-bottom" type="file" name="image" required>
+            <button class="w3-button w3-blue w3-round-large">Add Certificate</button>
+        </form>
+    </div>
+</div>
+
+<style>
+    .admin-input { background: #161b22; color: white; border: none; padding: 12px; margin-top: 8px; }
+    .admin-input:focus { border: 1px solid #00d4ff !important; outline: none; }
+    .border-accent { border: 1px solid #1f2937; transition: 0.3s; }
+    .border-accent:hover { border-color: #00d4ff; }
+</style>
+
+<script>
+function openPanel(evt, panelName) {
+  var i, x, tablinks;
+  x = document.getElementsByClassName("panel");
+  for (i = 0; i < x.length; i++) { x[i].style.display = "none"; }
+  tablinks = document.getElementsByClassName("tablink");
+  for (i = 0; i < x.length; i++) { tablinks[i].className = tablinks[i].className.replace(" w3-blue", ""); }
+  document.getElementById(panelName).style.display = "block";
+  evt.currentTarget.className += " w3-blue";
+}
+</script>
+{% endblock %}

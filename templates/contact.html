@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="w3-container w3-padding-64">
+    <div class="w3-row">
+        <div class="w3-col l4 m5 s12 w3-padding-large w3-animate-left">
+            <h1 class="w3-xxlarge accent-text">Let's <br><b>Connect</b></h1>
+            <p class="w3-text-grey">I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions.</p>
+            
+            <div class="w3-margin-top">
+                <p><i class="fa fa-envelope accent-text w3-margin-right"></i>srinjoyy.biswass@gmail.com</p>
+                <p><i class="fa fa-location-arrow accent-text w3-margin-right"></i> Kolkata, West Bengal, India</p>
+                <p><i class="fa fa-paper-plane accent-text w3-margin-right"></i> Available for Internships and Job's</p>
+            </div>
+            
+            <div class="w3-padding-16">
+                <a href="#" class="w3-button w3-circle w3-dark-grey"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="w3-button w3-circle w3-dark-grey"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+
+        <div class="w3-col l8 m7 s12 w3-padding-large w3-animate-right">
+            <div class="w3-card-4 glass-nav w3-round-xlarge w3-padding-32" style="border: 1px solid #1f2937;">
+                <form action="/contact" method="POST" class="w3-container">
+                    <div class="w3-row-padding" style="margin:0 -16px;">
+                        <div class="w3-half w3-margin-bottom">
+                            <label class="w3-small w3-opacity">YOUR NAME</label>
+                            <input class="w3-input w3-border-0 w3-round w3-padding-large" type="text" name="name" 
+                                   value="{{ session.get('user_name') }}" required 
+                                   style="background: #161b22; color: white;">
+                        </div>
+                        <div class="w3-half">
+                            <label class="w3-small w3-opacity">EMAIL ADDRESS</label>
+                            <input class="w3-input w3-border-0 w3-round w3-padding-large" type="email" name="email" 
+                                   value="{{ session.get('user') }}" required 
+                                   style="background: #161b22; color: white;">
+                        </div>
+                    </div>
+
+                    <div class="w3-margin-top">
+                        <label class="w3-small w3-opacity">MESSAGE</label>
+                        <textarea class="w3-input w3-border-0 w3-round w3-padding-large" name="message" rows="5" 
+                                  placeholder="What would you like to discuss?" required
+                                  style="background: #161b22; color: white; resize: none;"></textarea>
+                    </div>
+
+                    <button type="submit" class="w3-button w3-block w3-blue w3-round-large w3-margin-top w3-padding-large w3-hover-indigo">
+                        <i class="fa fa-paper-plane w3-margin-right"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .w3-input:focus {
+        border-bottom: 2px solid #00d4ff !important;
+        outline: none;
+        background: #1c2128 !important;
+    }
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover, 
+    input:-webkit-autofill:focus {
+        -webkit-text-fill-color: white;
+        -webkit-box-shadow: 0 0 0px 1000px #161b22 inset;
+        transition: background-color 5000s ease-in-out 0s;
+    }
+</style>
+{% endblock %}

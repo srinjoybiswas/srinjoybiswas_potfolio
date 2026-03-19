@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="w3-container w3-padding-64">
+    <div class="w3-row">
+        <div class="w3-col l4 m3 s12">&nbsp;</div>
+        
+        <div class="w3-col l4 m6 s12">
+            <div class="w3-bar glass-nav w3-round-large w3-margin-bottom">
+                <button class="w3-bar-item w3-button w3-half tablink w3-blue w3-round-large" onclick="openAuth(event, 'Login')">Login</button>
+                <button class="w3-bar-item w3-button w3-half tablink w3-round-large" onclick="openAuth(event, 'Signup')">Signup</button>
+            </div>
+
+            <div id="Login" class="w3-container auth-box w3-card-4 glass-nav w3-padding-32 w3-round-xlarge w3-animate-opacity">
+                <h2 class="w3-center accent-text"><i class="fa fa-lock"></i> Welcome Back</h2>
+                <p class="w3-center w3-small w3-opacity">Access full projects and internships</p>
+                
+                <form action="/login" method="POST">
+                    <label class="w3-text-grey">Email Address</label>
+                    <input class="w3-input w3-border-0 w3-round w3-margin-bottom" type="email" name="email" required 
+                           style="background: #1f2937; color: white;">
+
+                    <label class="w3-text-grey">Password</label>
+                    <input class="w3-input w3-border-0 w3-round w3-margin-bottom" type="password" name="password" required 
+                           style="background: #1f2937; color: white;">
+
+                    <button type="submit" class="w3-button w3-block w3-blue w3-round-large w3-margin-top w3-padding-large">
+                        Login Now
+                    </button>
+                </form>
+                <div class="w3-center w3-margin-top">
+                    <span class="w3-small w3-opacity">Admin? Use your dedicated credentials.</span>
+                </div>
+            </div>
+
+            <div id="Signup" class="w3-container auth-box w3-card-4 glass-nav w3-padding-32 w3-round-xlarge w3-animate-opacity" style="display:none">
+                <h2 class="w3-center accent-text"><i class="fa fa-user-plus"></i> Create Account</h2>
+                <p class="w3-center w3-small w3-opacity">Get a welcome email and unlock all content</p>
+                
+                <form action="/signup" method="POST">
+                    <label class="w3-text-grey">Full Name</label>
+                    <input class="w3-input w3-border-0 w3-round w3-margin-bottom" type="text" name="name" required 
+                           style="background: #1f2937; color: white;">
+
+                    <label class="w3-text-grey">Email Address</label>
+                    <input class="w3-input w3-border-0 w3-round w3-margin-bottom" type="email" name="email" required 
+                           style="background: #1f2937; color: white;">
+
+                    <label class="w3-text-grey">Password</label>
+                    <input class="w3-input w3-border-0 w3-round w3-margin-bottom" type="password" name="password" required 
+                           style="background: #1f2937; color: white;">
+
+                    <button type="submit" class="w3-button w3-block w3-blue w3-round-large w3-margin-top w3-padding-large">
+                        Create My Account
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="w3-col l4 m3 s12">&nbsp;</div>
+    </div>
+</div>
+
+<script>
+function openAuth(evt, cityName) {
+  var i, x, tablinks;
+  x = document.getElementsByClassName("auth-box");
+  for (i = 0; i < x.length; i++) {
+    x[i].style.display = "none";
+  }
+  tablinks = document.getElementsByClassName("tablink");
+  for (i = 0; i < x.length; i++) {
+    tablinks[i].className = tablinks[i].className.replace(" w3-blue", "");
+  }
+  document.getElementById(cityName).style.display = "block";
+  evt.currentTarget.className += " w3-blue";
+}
+</script>
+
+<style>
+    .w3-input:focus {
+        border: 1px solid #00d4ff !important;
+        outline: none;
+    }
+    .auth-box {
+        border: 1px solid #1f2937;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Srinjoy Biswas | Portfolio 2035</title>
+    
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <style>
+        /* Internal Quick-Fix for Dark Theme Base - Enhanced 2035 Edition */
+        :root {
+            --primary: #00d4ff;
+            --primary-glow: rgba(0, 212, 255, 0.4);
+            --secondary: #9d4edd;
+            --accent: #00ff9d;
+            --dark-bg: #0a0c12;
+            --darker-bg: #05070a;
+            --card-bg: rgba(15, 20, 30, 0.7);
+            --border-glow: rgba(0, 212, 255, 0.2);
+            --text-primary: #ffffff;
+            --text-secondary: #b0b8c5;
+            --gradient-1: linear-gradient(135deg, #00d4ff, #9d4edd);
+            --gradient-2: linear-gradient(45deg, #00ff9d, #00d4ff);
+            --gradient-3: linear-gradient(90deg, #ff0055, #9d4edd, #00d4ff);
+        }
+
+        body { 
+            background: var(--dark-bg); 
+            color: var(--text-primary); 
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background grid */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(0, 212, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: -1;
+            animation: gridMove 20s linear infinite;
+        }
+
+        /* Floating particles effect */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(157, 78, 221, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(50px); }
+        }
+
+        .glass-nav { 
+            background: rgba(10, 12, 18, 0.8) !important; 
+            backdrop-filter: blur(12px); 
+            border-bottom: 1px solid var(--border-glow);
+            box-shadow: 0 4px 30px rgba(0, 212, 255, 0.1);
+        }
+
+        .accent-text { 
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary-glow);
+            position: relative;
+            display: inline-block;
+        }
+
+        .accent-text::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--gradient-2);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s;
+        }
+
+        .accent-text:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .nav-link { 
+            position: relative;
+            color: var(--text-secondary) !important;
+            transition: all 0.3s !important;
+        }
+
+        .nav-link:hover { 
+            color: var(--primary) !important; 
+            text-shadow: 0 0 10px var(--primary-glow);
+            transform: translateY(-2px);
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-2);
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::before {
+            width: 80%;
+        }
+
+        .footer-bg { 
+            background-color: var(--darker-bg); 
+            border-top: 1px solid var(--border-glow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 30%, rgba(0, 212, 255, 0.1), transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .w3-card {
+            background: var(--card-bg) !important;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glow);
+            transition: all 0.3s !important;
+        }
+
+        .w3-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 30px var(--primary-glow);
+            transform: translateY(-5px);
+        }
+
+        .w3-button.w3-blue {
+            background: var(--gradient-1) !important;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s !important;
+        }
+
+        .w3-button.w3-blue::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .w3-button.w3-blue:hover::before {
+            left: 100%;
+        }
+
+        .w3-button.w3-blue:hover {
+            box-shadow: 0 0 20px var(--primary-glow);
+            transform: scale(1.05);
+        }
+
+        .w3-button.w3-red {
+            background: linear-gradient(135deg, #ff0055, #ff6b6b) !important;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .w3-panel {
+            background: var(--card-bg) !important;
+            backdrop-filter: blur(10px);
+            border-left: 4px solid;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .w3-panel.w3-green {
+            border-left-color: var(--accent) !important;
+        }
+
+        .w3-panel.w3-red {
+            border-left-color: #ff0055 !important;
+        }
+
+        /* Mobile menu enhancements */
+        #mobileNav {
+            background: var(--card-bg) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-glow);
+        }
+
+        #mobileNav .w3-button {
+            color: var(--text-secondary);
+            transition: all 0.3s;
+            border-bottom: 1px solid transparent;
+        }
+
+        #mobileNav .w3-button:hover {
+            background: transparent !important;
+            color: var(--primary) !important;
+            border-bottom-color: var(--primary);
+            transform: translateX(10px);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--darker-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-1);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gradient-2);
+        }
+
+        /* Glitch effect for main name */
+        .w3-wide b {
+            position: relative;
+            color: var(--text-primary);
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .w3-wide b::before,
+        .w3-wide b::after {
+            content: 'SRINJOY';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.8;
+        }
+
+        .w3-wide b::before {
+            color: var(--primary);
+            z-index: -1;
+            animation: glitch 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+        }
+
+        .w3-wide b::after {
+            color: var(--secondary);
+            z-index: -2;
+            animation: glitch 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) reverse both infinite;
+        }
+
+        @keyframes glitch {
+            0% {
+                transform: translate(0);
+            }
+            20% {
+                transform: translate(-2px, 2px);
+            }
+            40% {
+                transform: translate(-2px, -2px);
+            }
+            60% {
+                transform: translate(2px, 2px);
+            }
+            80% {
+                transform: translate(2px, -2px);
+            }
+            100% {
+                transform: translate(0);
+            }
+        }
+
+        /* Loading animation for content */
+        .w3-content {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Social media icons enhancement */
+        .fab {
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .fab:hover {
+            transform: translateY(-5px) scale(1.2);
+            text-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        /* Footer links enhancement */
+        .footer-bg .w3-small a {
+            position: relative;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-bg .w3-small a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gradient-2);
+            transition: width 0.3s;
+        }
+
+        .footer-bg .w3-small a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bg .w3-small a:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="w3-top">
+        <div class="w3-bar glass-nav w3-padding-16 w3-card">
+            <a href="/" class="w3-bar-item w3-button w3-wide"><b>SRINJOY</b> <span class="accent-text">BISWAS</span></a>
+            
+            <div class="w3-right w3-hide-small w3-hide-medium">
+                <a href="/skills" class="w3-bar-item w3-button nav-link">SKILLS</a>
+                <a href="/projects" class="w3-bar-item w3-button nav-link">PROJECTS</a>
+                <a href="/certifications" class="w3-bar-item w3-button nav-link">CERTS</a>
+                <a href="/internships" class="w3-bar-item w3-button nav-link">INTERNSHIPS</a>
+                
+                {% if session.get('user') %}
+                    <a href="/contact" class="w3-bar-item w3-button nav-link">CONTACT</a>
+                    <a href="/logout" class="w3-bar-item w3-button w3-red w3-round-large w3-margin-left">LOGOUT</a>
+                {% else %}
+                    <a href="/login" class="w3-bar-item w3-button w3-blue w3-round-large w3-margin-left"><i class="fa fa-user"></i> LOGIN</a>
+                {% endif %}
+            </div>
+
+            <a href="javascript:void(0)" class="w3-bar-item w3-button w3-right w3-hide-large" onclick="toggleMobileMenu()">
+                <i class="fa fa-bars"></i>
+            </a>
+        </div>
+
+        <div id="mobileNav" class="w3-bar-block glass-nav w3-hide w3-hide-large w3-animate-top">
+            <a href="/skills" class="w3-bar-item w3-button w3-padding-large">SKILLS</a>
+            <a href="/projects" class="w3-bar-item w3-button w3-padding-large">PROJECTS</a>
+            <a href="/certifications" class="w3-bar-item w3-button w3-padding-large">CERTS</a>
+            <a href="/internships" class="w3-bar-item w3-button w3-padding-large">INTERNSHIPS</a>
+            {% if session.get('user') %}
+                <a href="/contact" class="w3-bar-item w3-button w3-padding-large">CONTACT</a>
+                <a href="/logout" class="w3-bar-item w3-button w3-red w3-padding-large">LOGOUT</a>
+            {% else %}
+                <a href="/login" class="w3-bar-item w3-button w3-blue w3-padding-large">LOGIN/SIGNUP</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="w3-content" style="max-width:1200px; margin-top:100px; min-height: 80vh;">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="w3-panel w3-{{ 'green' if category == 'success' else 'red' }} w3-display-container w3-round">
+                <span onclick="this.parentElement.style.display='none'" class="w3-button w3-display-topright">&times;</span>
+                <p>{{ message }}</p>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="w3-container w3-padding-64 footer-bg w3-center">
+        <div class="w3-xlarge w3-section">
+            <a href="https://www.linkedin.com/in/srinjoy-biswas-830636315/" class="nav-link"><i class="fab fa-linkedin w3-hover-opacity"></i></a>
+            <a href="https://github.com/srinjoybiswas/" class="nav-link"><i class="fab fa-github w3-hover-opacity"></i></a>
+            <a href="https://www.instagram.com/silentgrades09/" class="nav-link"><i class="fab fa-instagram w3-hover-opacity"></i></a>
+        </div>
+        <p class="w3-medium">© 2026 <span class="accent-text">Srinjoy Biswas</span>. All Rights Reserved.</p>
+        <div class="w3-small">
+            <a href="/" class="w3-margin-right">Home</a>
+            <a href="/projects" class="w3-margin-right">Projects</a>
+            <a href="/skills">Skills</a>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            var x = document.getElementById("mobileNav");
+            if (x.className.indexOf("w3-show") == -1) {
+                x.className += " w3-show";
+            } else { 
+                x.className = x.className.replace(" w3-show", "");
+            }
+        }
+
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add dynamic year update
+        document.querySelector('.w3-medium').innerHTML = document.querySelector('.w3-medium').innerHTML.replace('2026', new Date().getFullYear());
+    </script>
+</body>
+</html>
